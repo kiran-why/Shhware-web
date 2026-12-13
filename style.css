@@ -587,15 +587,6 @@ footer .stickman:hover {
 }
 
 .wired .slogan span { color: #888 }
-.wired .slogan::after {
-  content: "";
-  display: inline-block;
-  vertical-align: -.16em;
-  width: .56em;
-  height: 1em;
-  margin-left: .4em;
-  background: var(--red);
-}
 
 .wired .tree {
   grid-area: 4 / 1;
@@ -686,9 +677,4 @@ footer .stickman:hover {
 @media (max-width: 22rem) {
   .wired header p:first-child a { gap: .2rem; letter-spacing: 0 }
   .wired .status { padding-right: 2.5rem; font-size: .72rem }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .wired .slogan::after { animation: caret 1.15s step-end 4 }
-  @keyframes caret { 55% { opacity: 0 } }
 }
