@@ -519,3 +519,176 @@ footer .stickman:hover {
     margin-top: 1.5em;
   }
 }
+
+/* The home terminal and the illustration share the black background. */
+.wired {
+  --inset: clamp(2rem, 5vw, 7rem);
+  --terminal: min(45vw, 47rem);
+  max-width: none;
+  padding: 0 var(--inset) 1.4rem;
+  display: grid;
+  grid-template-columns: calc(var(--terminal) * .47) calc(var(--terminal) * .53) 1fr;
+  grid-template-rows: auto clamp(1rem, 26svh - 8.5rem, 14rem) auto auto 1fr auto;
+  column-gap: 0;
+  align-items: center;
+}
+
+.wired::before {
+  transform: scaleX(-1); /* Undo the SVG mirror on the home page only. */
+  background-position: right bottom 3.5rem;
+  opacity: .52;
+}
+
+.wired::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: min(57vw, 110svh);
+  height: min(100svh, 57vw);
+  background: url(img/wired.webp) right top / 100% auto no-repeat;
+  mask-image: linear-gradient(to bottom, black 68%, transparent 97%),
+              linear-gradient(to right, transparent, black 20%);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+.wired header {
+  grid-area: 1 / 1 / 2 / 3;
+  font-size: .9rem;
+  padding-top: 1.5rem;
+  color: #eee;
+}
+
+.wired header p:first-child a {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  letter-spacing: .05em;
+  text-decoration: none;
+}
+
+.wired header p:last-child a { color: #aaa; text-underline-offset: .23em }
+.wired header a:hover { background: transparent; color: white; text-decoration: underline }
+.wired header p:last-child a:hover { color: white }
+
+.wired .page { grid-area: 3 / 1 / 4 / 3; margin-bottom: clamp(2rem, 6vh, 5rem); max-width: none }
+.wired .logo {
+  margin: 2rem 0;
+  font-size: calc(var(--terminal) / 44);
+  text-shadow: 0 0 12px #fff2;
+}
+
+.wired .slogan {
+  text-align: left;
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.wired .slogan span { color: #888 }
+.wired .slogan::after {
+  content: "";
+  display: inline-block;
+  vertical-align: -.16em;
+  width: .56em;
+  height: 1em;
+  margin-left: .4em;
+  background: var(--red);
+}
+
+.wired .tree {
+  grid-area: 4 / 1;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 2;
+}
+
+.wired .tree li::before { height: 1em; border-color: #595959 }
+.wired .tree li::after { top: 1em; border-color: #595959 }
+.wired .tree [aria-current] { padding: .12em .4em; background: #e2e2e2 }
+.wired .tree summary::marker { font-size: .8em }
+.wired .tree details ul { font-size: .9rem; padding-left: 0 }
+.wired .tree details li { padding-left: 3ch }
+.wired .tree details li::before { width: 1.5ch }
+
+.wired .contacts {
+  grid-area: 4 / 2;
+  align-self: start;
+  font-size: clamp(.8rem, 1.04vw, 1rem);
+  line-height: 2;
+  border-left: 1px solid #333;
+  padding-left: 2.5vw;
+  margin: 0;
+  color: #999;
+}
+
+.wired .contacts strong { color: white; font-weight: normal }
+.wired .contacts a { color: #d3d3d3; text-decoration-color: #686868; text-underline-offset: .22em }
+.wired .contacts a:hover { color: black }
+.wired footer { grid-area: 6 / 1 / 7 / -1; padding-top: 1rem }
+.wired .status { margin-top: 1.25rem; padding-block: .32rem }
+.wired .stickman { right: 1.5rem }
+
+@media (max-width: 70rem) {
+  .wired { --inset: 3vw; --terminal: 50vw }
+  .wired::after {
+    width: 51vw;
+    height: 51vw;
+    top: max(0px, (100svh - 51vw) / 2);
+    mask-image: linear-gradient(transparent, black 9% 70%, transparent);
+  }
+}
+
+@media (max-width: 62rem) {
+  .wired {
+    --inset: 5vw;
+    --portrait: min(100vw, 30rem);
+    display: flex;
+    align-items: stretch;
+    padding-bottom: 1rem;
+  }
+
+  .wired header { padding-top: 0; font-size: .81rem; gap: .3rem }
+  .wired::before { opacity: .4; background-position: right bottom }
+  .wired::after {
+    width: var(--portrait);
+    height: var(--portrait);
+    top: 3.75rem;
+    right: calc(50% - var(--portrait) / 2);
+    mask-image: linear-gradient(transparent, black 7% 55%, transparent 86%),
+                linear-gradient(to left, transparent, black 8%);
+  }
+
+  .wired .page { padding-top: calc(var(--portrait) * .66); margin: 0 0 1.5rem }
+  .wired .logo { display: none }
+  .wired .logo-img { display: block; width: min(100%, 30rem); margin: 0 auto 1rem }
+  .wired .slogan { text-align: center; font-size: 1rem }
+  .wired .tree { padding-block: 1.25rem; border-top: 1px solid #333 }
+  .wired .contacts { border-left: none; border-top: 1px solid #333; padding: 1.25rem 0 }
+  .wired footer { gap: .4rem; overflow-wrap: anywhere }
+  .wired .status { margin-top: 2.4rem; font-size: .78rem }
+  .wired .stickman { right: .4rem }
+}
+
+@media (min-width: 38rem) and (max-width: 62rem) {
+  .wired {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto 1fr;
+  }
+  .wired header, .wired .page { grid-column: 1 / -1; grid-row: auto }
+  .wired .tree, .wired .contacts { grid-row: 3; align-self: start }
+  .wired .contacts { font-size: .9rem }
+  .wired footer { grid-row: 4 }
+}
+
+@media (max-width: 22rem) {
+  .wired header p:first-child a { gap: .2rem; letter-spacing: 0 }
+  .wired .status { padding-right: 2.5rem; font-size: .72rem }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wired .slogan::after { animation: caret 1.15s step-end 4 }
+  @keyframes caret { 55% { opacity: 0 } }
+}
